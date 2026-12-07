@@ -88,7 +88,9 @@ const server = http.createServer(async (req, res) => {
       req.method === "POST" &&
       (req.url === "/api/ocr" || req.url === "/api/assist")
     ) {
-      const d = await body(req);
+      const d = await body(req).catch(() => null);
+      if (!d || typeof d !== "object" || Array.isArray(d))
+        return send(res, 400, { error: "Expected a JSON object." });
       if (typeof d.key !== "string" || !d.key.trim())
         return send(res, 400, { error: "Add your API key in Settings first." });
       if (req.url === "/api/ocr") {
@@ -196,6 +198,11 @@ const server = http.createServer(async (req, res) => {
       send(res, 500, { error: e.message || "Unexpected server error" });
   }
 });
-server.listen(process.env.PORT || 3000, "0.0.0.0", () =>
-  console.log("Clearpage listening on port " + (process.env.PORT || 3000)),
-);
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  server.listen(port, "0.0.0.0", () =>
+    console.log("Clearpage listening on port " + port),
+  );
+}
+
+module.exports = server;

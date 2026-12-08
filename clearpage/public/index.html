@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#173b35" />
-    <title>Clearpage — Image to text</title>
+    <title>Clearpage, image to text</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon-192.png" />
     <link rel="stylesheet" href="./style.css" />
@@ -100,7 +100,7 @@
               <span class="step-num">02</span>
               <div>
                 <strong>Extract the text</strong
-                ><small>Powered by Qwen vision</small>
+                ><small>Uses the selected Groq model</small>
               </div>
             </div>
             <div class="step-divider"></div>
@@ -190,7 +190,7 @@
                   <div class="review-grid">
                     <div class="image-panel">
                       <div class="panel-label">
-                        ORIGINAL IMAGE <span>↗</span>
+                        Original image
                       </div>
                       <div class="image-frame">
                         <img id="previewImage" alt="Selected original page" />
@@ -247,10 +247,6 @@
                   unclear text against your original images.
                 </p>
               </div>
-            </div>
-            <div class="powered">
-              POWERED BY <strong>Qwen</strong> <span>×</span>
-              <strong>Groq</strong>
             </div>
           </div>
           <footer>
@@ -346,7 +342,7 @@
       ><label class="field"
         >What would you like to do?<textarea
           id="question"
-          placeholder="For example: Summarize the key points, or rewrite this as a professional email."
+          placeholder="For example: Summarise the key points, or rewrite this as a professional email."
         ></textarea></label
       ><button class="button dark full" id="askAssistant">
         ✧ &nbsp; Ask assistant

@@ -258,7 +258,7 @@ async function run(targets) {
   render();
   for (const p of targets) {
     p.status = "processing";
-    p.message = "Sending this image to Qwen vision through Groq…";
+    p.message = "Sending this image to the selected Groq model…";
     render();
     try {
       let params = { key, image: p.image, model: $("groqModel").value.trim() },
@@ -277,10 +277,12 @@ async function run(targets) {
             verify: true,
             draft: p.text,
           });
-          p.text = checked.text;
-          if (checked.finish_reason === "length")
-            p.message =
-              "The checked response may be incomplete (output limit reached). Check the original image.";
+          if (checked.finish_reason === "length") {
+            p.message = "The second pass was incomplete. The first transcription is still available.";
+          } else {
+            p.text = checked.text;
+            p.message = "";
+          }
         } catch (e) {
           p.message =
             "First pass saved, but the second check failed: " + e.message;

@@ -28,3 +28,7 @@ provider/model, date, verification toggle and latency. Compare case-sensitive
 character edit distance against the reference after normalizing line endings. Report
 that ratio and any wrong dates or room numbers. Add skewed and low-contrast synthetic
 samples before drawing conclusions beyond this single clean image.
+
+When a verification pass times out or reaches its output limit, Clearpage keeps
+the first transcription and explains what happened. Check it against the source
+image before export.

@@ -11,3 +11,20 @@ Enter your Groq key and optional OpenAI key in Settings. They are held only in t
 The model IDs are configurable in Settings because providers can change availability. The default Groq vision model is `qwen/qwen3.8-27b`; the OpenAI default is `gpt-4.1-mini`. Your API account needs access to the chosen models.
 
 The app processes one image at a time to avoid overwhelming rate limits, and preserves page order even if you move or reprocess pages. A verification pass makes a second vision call and costs extra; it can still introduce errors. Images are sent at original resolution (max 15 MB each); providers can have their own size limits. For best results use clear, upright, high-resolution photos with good lighting.
+
+## Scripted offline demonstration and OCR evaluation
+
+Run `npm run demo` and open http://127.0.0.1:5333. Download
+[the synthetic workshop image](public/demo/workshop.png) from `/demo/workshop.png`,
+upload it, enter `demo-only` in Settings, and extract its text. The demo binds to
+localhost and uses scripted responses for that image. It makes zero provider calls.
+Use `npm test` for request, provider error and timeout checks.
+
+The four-line reference is in [expected.txt](public/demo/expected.txt). The mock test
+checks exact equality against this reference, including line breaks. This checks
+application transport and rendering inputs. It provides no measure of actual model
+accuracy. For a future provider evaluation, save the returned transcription with
+provider/model, date, verification toggle and latency. Compare case-sensitive
+character edit distance against the reference after normalizing line endings. Report
+that ratio and any wrong dates or room numbers. Add skewed and low-contrast synthetic
+samples before drawing conclusions beyond this single clean image.

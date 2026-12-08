@@ -223,13 +223,21 @@ $("clearAll").onclick = () => {
   }
 };
 async function api(url, data) {
-  let res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  let json = await res.json();
-  if (!res.ok) throw new Error(json.error || "Something went wrong.");
+  let res;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(55000),
+    });
+  } catch (error) {
+    throw new Error(error.name === "TimeoutError"
+      ? "The request timed out. Try again with one page."
+      : "Could not connect. Check your connection and try again.");
+  }
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json) throw new Error(json?.error || "The server could not complete the request.");
   return json;
 }
 async function run(targets) {

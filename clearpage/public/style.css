@@ -1050,3 +1050,12 @@ details summary {
     justify-content: space-between;
   }
 }
+
+/* Keep long provider messages and filenames inside the narrow workspace. */
+#pageMessage, #progressText, #answer, #selectedTitle, .privacy-note {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  input, textarea, select { font-size: 1rem; max-width: 100%; }
+  dialog { max-width: calc(100vw - 2rem); }
+}

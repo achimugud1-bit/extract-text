@@ -286,7 +286,7 @@
       <label class="field"
         >Groq API key <span class="required">REQUIRED FOR EXTRACTION</span
         ><input
-          id="groqKey"
+          id="groqKey" spellcheck="false"
           type="password"
           autocomplete="off"
           placeholder="gsk_..."
@@ -297,7 +297,7 @@
       ><label class="field"
         >OpenAI API key <span class="optional">OPTIONAL</span
         ><input
-          id="openaiKey"
+          id="openaiKey" spellcheck="false"
           type="password"
           autocomplete="off"
           placeholder="sk-..."
@@ -317,9 +317,10 @@
         /></label>
       </details>
       <div class="privacy-note">
-        ◈ &nbsp; Keys, images and results are not saved after you close or
-        reload this tab. Download your work first. Provider fees and privacy
-        policies apply.
+        OCR sends the selected image and your Groq key through this server to Groq.
+        Ask Assistant sends extracted text, your question and your OpenAI key to OpenAI.
+        Clearpage does not save keys or documents. Providers may apply their own retention and billing policies.
+        Use synthetic or authorized images, and use HTTPS on a shared deployment.
       </div>
       <button class="button dark full" data-close="settingsDialog">Done</button>
     </dialog>

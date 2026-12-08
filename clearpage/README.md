@@ -32,3 +32,11 @@ samples before drawing conclusions beyond this single clean image.
 When a verification pass times out or reaches its output limit, Clearpage keeps
 the first transcription and explains what happened. Check it against the source
 image before export.
+
+## Workspace controls
+
+Use the page selector to switch documents. Each page has separate move and
+remove buttons, and selection is available with the keyboard. On phones, open
+the writing assistant or API settings from the top toolbar. The export uses
+your edited text. The offline demonstration continues to use scripted provider
+responses.

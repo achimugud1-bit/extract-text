@@ -28,7 +28,9 @@ document
 ["settingsBtn", "settingsTop", "mobileSettings"].forEach(
   (id) => ($(id).onclick = () => modal("settingsDialog")),
 );
-$("assistantNav").onclick = () => modal("assistantDialog");
+for (const id of ["assistantNav", "mobileAssistant"]) {
+  $(id).onclick = () => modal("assistantDialog");
+}
 $("workspaceNav").onclick = () =>
   window.scrollTo({ top: 0, behavior: "smooth" });
 $("groqKey").oninput = () => {
@@ -138,7 +140,17 @@ function render() {
   $("pageList").innerHTML = pages
     .map(
       (x, i) =>
-        `<div class="page ${x.id === selected ? "selected" : ""}" data-id="${x.id}" role="button" tabindex="0"><img src="${x.image}" alt=""><div class="page-info"><div class="page-name">${String(i + 1).padStart(2, "0")} &nbsp; ${esc(x.name)}</div><div class="page-state ${x.status}">${esc(label(x))}</div></div><div class="page-controls"><button data-action="up" title="Move up" ${busy || i === 0 ? "disabled" : ""}>▲</button><button data-action="down" title="Move down" ${busy || i === pages.length - 1 ? "disabled" : ""}>▼</button><button data-action="remove" title="Remove page" ${busy ? "disabled" : ""}>×</button></div></div>`,
+        `<div class="page ${x.id === selected ? "selected" : ""}" data-id="${x.id}">
+          <button type="button" class="page-select" aria-pressed="${x.id === selected}">
+            <img src="${x.image}" alt="">
+            <span class="page-info"><span class="page-name">${i + 1}. ${esc(x.name)}</span>
+              <span class="page-state ${x.status}">${esc(label(x))}</span></span>
+          </button>
+          <div class="page-controls">
+            <button type="button" data-action="up" aria-label="Move page ${i + 1} up" ${busy || i === 0 ? "disabled" : ""}>▲</button>
+            <button type="button" data-action="down" aria-label="Move page ${i + 1} down" ${busy || i === pages.length - 1 ? "disabled" : ""}>▼</button>
+            <button type="button" data-action="remove" aria-label="Remove page ${i + 1}" ${busy ? "disabled" : ""}>×</button>
+          </div></div>`,
     )
     .join("");
   if (!p) return;
@@ -152,8 +164,8 @@ function render() {
   $("outputText").disabled = busy;
   $("extractPage").disabled = busy;
   $("extractPage").textContent = p.text
-    ? "↻  Re-extract this page"
-    : "✧  Extract this page";
+    ? "Re-extract this page"
+    : "Extract this page";
   $("pageMessage").textContent =
     p.message || "Review each page against the original for accuracy.";
   wordCount();
@@ -188,18 +200,16 @@ $("pageList").onclick = (e) => {
       if (selected === id)
         selected = pages[Math.min(idx, pages.length - 1)]?.id || null;
     }
-  } else selected = id;
-  render();
-};
-$("pageList").onkeydown = (e) => {
-  if (
-    (e.key === "Enter" || e.key === " ") &&
-    e.target.classList.contains("page")
-  ) {
-    e.preventDefault();
-    selected = e.target.dataset.id;
-    render();
+  } else if (e.target.closest(".page-select")) {
+    selected = id;
+  } else {
+    return;
   }
+  render();
+  const next = [...$("pageList").querySelectorAll(".page")].find(item => item.dataset.id === id);
+  const actionButton = next?.querySelector(`[data-action="${action}"]`);
+  if (actionButton && !actionButton.disabled) actionButton.focus();
+  else (next?.querySelector(".page-select") || $("addPage")).focus();
 };
 function wordCount() {
   let t = $("outputText").value.trim();

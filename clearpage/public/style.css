@@ -1059,3 +1059,41 @@ details summary {
   input, textarea, select { font-size: 1rem; max-width: 100%; }
   dialog { max-width: calc(100vw - 2rem); }
 }
+
+/* Document workspace density and accessible page controls. */
+:root { --muted: #52685e; --line: #cedbd3; }
+.app { min-width: 0; }
+.topbar { min-height: 3rem; height: auto; padding-block: .6rem; }
+.crumb { color: var(--green); font-size: .95rem; font-weight: 700; }
+.content { max-width: 96rem; padding-top: 1.25rem; }
+.heading h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 .3rem; }
+.heading p, .card-head p, .panel-label, .order-hint { color: var(--muted); font-size: .85rem; }
+.work-card { margin-top: 1rem; box-shadow: none; border-radius: .4rem; }
+.card-head { padding: .85rem 1rem; }
+.drop-area { padding: 1.5rem 1rem; min-height: 0; }
+.workspace-grid { grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); }
+.review-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.review-column, .image-panel, .text-panel { min-width: 0; }
+.image-frame, .text-panel textarea { height: clamp(16rem, 52vh, 38rem); }
+.text-panel textarea { font-size: .95rem; border-color: var(--line); }
+.text-panel textarea::placeholder { color: #586a61; }
+.page-select { min-width: 0; flex: 1; display: flex; align-items: center; gap: .45rem; border: 0; background: transparent; color: inherit; text-align: left; padding: .25rem; }
+.page-info, .page-name, .page-state { display: block; }
+.page-controls button { min-width: 1.6rem; min-height: 1.65rem; }
+dialog { box-shadow: none; border: 1px solid var(--line); border-radius: .4rem; }
+:focus-visible { outline: 2px solid #29614e !important; outline-offset: 3px; }
+.mobile-assistant { display: none; }
+@media (max-width: 640px) {
+  .mobile-assistant { display: inline-block; }
+  .review-grid { grid-template-columns: minmax(0, 1fr); }
+  .image-frame { height: 15rem; }
+  .text-panel textarea { min-height: 14rem; height: 40vh; }
+  .content { padding-inline: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.review-bottom, .review-bottom #pageMessage, .editor-footer, .page-state,
+#progressText, .page-name, .file-note, .note p, footer, .toolbar-title span {
+  color: #4e665b;
+}

@@ -68,9 +68,7 @@
               <h1>Image to text</h1>
               <p>Extract text from JPEG, PNG or WebP images, then review and export it.</p>
             </div>
-            <button class="button outline heading-settings" id="settingsTop">
-              <span>⚙</span> API settings
-            </button>
+
           </div>
           <section class="work-card">
             <div class="card-head">
@@ -86,9 +84,9 @@
               </div>
               <div class="card-actions">
                 <button class="button outline" id="addMore">
-                  <span class="plus">＋</span> Add images</button
+                  Add images</button
                 ><button class="button dark" id="extractAll">
-                  <span>✧</span> Extract text
+                  Extract text
                 </button>
               </div>
             </div>
@@ -99,7 +97,7 @@
                   Drag and drop images here, or choose files to get started.
                 </p>
                 <button class="button dark" id="browseBtn">
-                  ＋ &nbsp; Choose images
+                  Choose images
                 </button>
                 <div class="file-note">
                   JPG, PNG or WEBP <span>•</span> UP TO 50 IMAGES
@@ -126,9 +124,7 @@
               <div class="workspace-grid">
                 <div class="page-column">
                   <div id="pageList" class="page-list"></div>
-                  <button class="add-page" id="addPage">
-                    ＋ &nbsp; Add more images
-                  </button>
+
                   <div class="order-hint">
                     Use the move buttons to change page order
                   </div>
@@ -141,7 +137,10 @@
                     </div>
                     <span class="status" id="selectedStatus">Ready</span>
                   </div>
-                  <div class="review-grid">
+                  <label class="pane-sizing" for="previewWidth">Image pane width
+                    <input type="range" min="35" max="65" step="5" value="45" id="previewWidth" aria-valuetext="45 percent">
+                  </label>
+                  <div class="review-grid" id="reviewGrid">
                     <div class="image-panel">
                       <div class="panel-label">
                         Original image
@@ -157,7 +156,7 @@
                         placeholder="Your extracted text will appear here. You can edit it before exporting."
                       ></textarea>
                       <div class="editor-footer">
-                        <span>✎ &nbsp; Editable text</span
+                        <span>Editable text</span
                         ><button class="text-btn" id="copyPage">
                           Copy page
                         </button>

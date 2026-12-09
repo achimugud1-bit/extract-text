@@ -1097,3 +1097,20 @@ dialog { box-shadow: none; border: 1px solid var(--line); border-radius: .4rem; 
 #progressText, .page-name, .file-note, .note p, footer, .toolbar-title span {
   color: #4e665b;
 }
+
+.pane-sizing { display: none; }
+.page-controls button {
+  min-width: 1.85rem;
+  min-height: 1.85rem;
+  border: 1px solid #9cafa4;
+  color: #25473a;
+  background: #fff;
+  font-size: .9rem;
+}
+.page-select:focus-visible { outline-offset: 0; }
+.page-state, .status, .count-badge, .panel-label, .file-note { color: #364c42; }
+@media (min-width: 901px) {
+  .pane-sizing { display: flex; align-items: center; gap: .65rem; margin: .55rem 0; color: #364c42; }
+  .pane-sizing input { accent-color: #265746; }
+  .review-grid { grid-template-columns: minmax(0, var(--image-share, 45fr)) minmax(0, var(--text-share, 55fr)); }
+}

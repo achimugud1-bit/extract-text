@@ -25,7 +25,7 @@ function modal(id) {
 document
   .querySelectorAll("[data-close]")
   .forEach((b) => (b.onclick = () => $(b.dataset.close).close()));
-["settingsBtn", "settingsTop", "mobileSettings"].forEach(
+["settingsBtn", "mobileSettings"].forEach(
   (id) => ($(id).onclick = () => modal("settingsDialog")),
 );
 for (const id of ["assistantNav", "mobileAssistant"]) {
@@ -36,7 +36,7 @@ $("workspaceNav").onclick = () =>
 $("groqKey").oninput = () => {
   $("keyDot").classList.toggle("ready", !!$("groqKey").value.trim());
 };
-["browseBtn", "addMore", "addPage"].forEach(
+["browseBtn", "addMore"].forEach(
   (id) =>
     ($(id).onclick = () => {
       if (!busy && !loadingFiles) fileInput.click();
@@ -134,7 +134,7 @@ function render() {
   $("workspace").hidden = !has;
   $("extractAll").disabled = busy || !has;
   $("addMore").disabled = busy || pages.length >= 50;
-  $("addPage").disabled = busy || pages.length >= 50;
+  $("addMore").hidden = !has;
   $("clearAll").disabled = busy;
   $("verifyToggle").disabled = busy;
   $("pageList").innerHTML = pages
@@ -147,8 +147,8 @@ function render() {
               <span class="page-state ${x.status}">${esc(label(x))}</span></span>
           </button>
           <div class="page-controls">
-            <button type="button" data-action="up" aria-label="Move page ${i + 1} up" ${busy || i === 0 ? "disabled" : ""}>▲</button>
-            <button type="button" data-action="down" aria-label="Move page ${i + 1} down" ${busy || i === pages.length - 1 ? "disabled" : ""}>▼</button>
+            <button type="button" data-action="up" aria-label="Move page ${i + 1} up" title="Move up" ${busy || i === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" data-action="down" aria-label="Move page ${i + 1} down" title="Move down" ${busy || i === pages.length - 1 ? "disabled" : ""}>↓</button>
             <button type="button" data-action="remove" aria-label="Remove page ${i + 1}" ${busy ? "disabled" : ""}>×</button>
           </div></div>`,
     )
@@ -209,7 +209,7 @@ $("pageList").onclick = (e) => {
   const next = [...$("pageList").querySelectorAll(".page")].find(item => item.dataset.id === id);
   const actionButton = next?.querySelector(`[data-action="${action}"]`);
   if (actionButton && !actionButton.disabled) actionButton.focus();
-  else (next?.querySelector(".page-select") || $("addPage")).focus();
+  else (next?.querySelector(".page-select") || $(pages.length ? "addMore" : "browseBtn")).focus();
 };
 function wordCount() {
   let t = $("outputText").value.trim();
@@ -425,3 +425,11 @@ window.addEventListener("appinstalled", () => {
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 render();
+
+const previewWidth = $("previewWidth");
+previewWidth.addEventListener("input", () => {
+  const width = Number(previewWidth.value);
+  $("reviewGrid").style.setProperty("--image-share", width + "fr");
+  $("reviewGrid").style.setProperty("--text-share", (100 - width) + "fr");
+  previewWidth.setAttribute("aria-valuetext", width + " percent");
+});

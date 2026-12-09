@@ -40,3 +40,12 @@ remove buttons, and selection is available with the keyboard. On phones, open
 the writing assistant or API settings from the top toolbar. The export uses
 your edited text. The offline demonstration continues to use scripted provider
 responses.
+
+## Vercel
+
+Use `clearpage` as the project root, select the Other framework preset and
+leave the build command empty. The repository configuration serves `public`
+and exposes the existing OCR and assistant handlers as Node functions.
+Vercel applies its own request body limit before calling a function. If a
+document upload exceeds that limit, reduce the image size and retry. Provider
+credentials are supplied by the user through Settings.
